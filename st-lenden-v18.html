@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ST LENDEN</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #000000;
+      --muted: #475569;
+      --due: #dc2626;
+      --paid: #16a34a;
+      --wa: #25D366;
+      --blue: #0284c7;
+      --border: #e2e8f0;
+      --gold: #D4AF37;
+      --gold-dark: #b89628;
+      --gold-light: #f3e5ab;
+      --top-red: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 82px;
+      overflow-x: hidden;
+      border-top: 5px solid var(--top-red);
+      border-bottom: 5px solid var(--top-red);
+      min-height: 100vh;
+    }
+
+    .brand-logo-3d {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #27272a 0%, #09090b 65%, #000000 100%);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 3px 0 #09090b, 0 4px 8px rgba(0,0,0,0.28);
+      text-decoration: none;
+    }
+    .logo-emblem-3d {
+      width: 28px; height: 28px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; letter-spacing: -0.5px; color: #09090b;
+      background: linear-gradient(145deg, #fef08a 0%, #eab308 55%, #b45309 100%);
+      border: 1px solid #fde047;
+      box-shadow: 0 2px 0 #78350f;
+    }
+    .logo-wordmark-3d {
+      font-weight: 900; font-size: 15px; letter-spacing: 0.8px;
+      background: linear-gradient(180deg, #fef9c3 0%, #facc15 52%, #ca8a04 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+    .logo-block-3d {
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px;
+      background: linear-gradient(145deg, #27272a 0%, #09090b 65%, #000000 100%);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 4px 0 #09090b, 0 6px 12px rgba(0,0,0,0.25);
+      margin-bottom: 6px;
+    }
+    .logo-block-3d .logo-emblem-3d { width: 38px; height: 38px; font-size: 15px; border-radius: 10px; }
+    .logo-block-3d .logo-wordmark-3d { font-size: 20px; letter-spacing: 1.2px; }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #14b8a6 48%, #0d9488 100%);
+      color: #000000; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 20;
+      border-top: 5px solid var(--top-red); border-bottom: 2px solid #b91c1c;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-btn {
+      background: linear-gradient(180deg, #fef9c3 0%, #facc15 100%);
+      border: 1.5px solid #a16207; color: #000000; font-size: 20px; cursor: pointer;
+      padding: 5px 9px; border-radius: 10px; line-height: 1; font-weight: 800;
+      box-shadow: 0 2px 0 #854d0e;
+    }
+    header h1 { margin: 0; font-size: 16px; font-weight: 800; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sync-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #fee2e2 100%);
+      color: #000000; border: 1.5px solid var(--top-red); padding: 6px 10px; border-radius: 10px;
+      font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px;
+      box-shadow: 0 2px 0 #991b1b;
+    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; display: inline-block; }
+    .sync-dot.off { background: #94a3b8; }
+    .sync-dot.syncing { background: #f59e0b; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 80; }
+    .drawer-overlay.open { display: block; }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-width: 85vw;
+      background: #000000; z-index: 90; transform: translateX(-100%);
+      transition: transform 0.2s ease-out; will-change: transform;
+      display: flex; flex-direction: column;
+      box-shadow: 4px 0 18px rgba(0,0,0,.45); border-top: 5px solid #dc2626; border-right: 2px solid #dc2626;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-header { background: #000000; color: #ef4444; padding: 20px 16px; border-bottom: 2px solid #dc2626; }
+    .sidebar-header p { margin: 4px 0 0; font-size: 12px; color: #f87171; font-weight: 700; }
+    .sidebar-menu { flex: 1; padding: 6px 0; overflow-y: auto; background: #000000; -webkit-overflow-scrolling: touch; }
+    .sidebar-item {
+      width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 18px;
+      border: none; background: #000000; font-size: 14px; font-weight: 800; color: #ef4444;
+      text-align: left; cursor: pointer; border-bottom: 1px solid #1f1f1f;
+    }
+    .sidebar-item.highlight { background: #1a0505; color: #ff2e2e; border-left: 4px solid #ef4444; }
+    .sidebar-item.danger { background: #2b0606; color: #fca5a5; border-left: 4px solid #dc2626; }
+    .sidebar-item .icon { font-size: 18px; width: 24px; text-align: center; color: #ef4444; }
+    .sidebar-footer { padding: 12px 16px; font-size: 11px; color: #ef4444; font-weight: 700; border-top: 1px solid #dc2626; background: #000000; }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 12px; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .summary-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 14px; padding: 14px; border: 1px solid #cbd5e1;
+      border-top: 4px solid var(--top-red); border-bottom: 4px solid #b91c1c;
+      box-shadow: 0 4px 0 #cbd5e1, 0 6px 12px rgba(15, 23, 42, 0.08);
+      color: #000000;
+    }
+    .gold-box-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; margin-bottom: 14px; }
+    .gold-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #27272a 0%, #09090b 55%, #000000 100%);
+      color: #facc15; border: 1.5px solid #d4af37; border-top: 4px solid var(--top-red); border-bottom: 4px solid #b91c1c;
+      border-radius: 18px; padding: 16px 13px;
+      box-shadow: 0 6px 0 #09090b, 0 10px 16px rgba(0, 0, 0, 0.3);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 158px; cursor: pointer;
+    }
+    .gold-card-title { font-size: 14px; font-weight: 800; color: #facc15; border-bottom: 1.5px solid rgba(212, 175, 55, 0.45); padding-bottom: 6px; margin-bottom: 10px; text-align: center; }
+    .gold-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: #ffffff; gap: 4px; }
+    .gold-label { font-size: 12px; font-weight: 700; color: #e4e4e7; }
+    .gold-val { font-size: 14px; font-weight: 800; color: #fde047; text-align: right; }
+
+    #view-home .card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(155deg, #27272a 0%, #09090b 60%, #000000 100%);
+      color: #ffffff; border: 1.5px solid #d4af37; border-top: 4px solid var(--top-red); border-bottom: 4px solid #b91c1c;
+    }
+    #view-home .card > div { color: #fde047 !important; position: relative; z-index: 1; }
+    #view-home .card .btn-outline { background: linear-gradient(180deg, #3f3f46 0%, #18181b 100%); color: #fde047; border-color: #d4af37; }
+
+    .auto-backup-banner {
+      background: linear-gradient(135deg, #27272a 0%, #09090b 65%, #000000 100%);
+      border: 1.5px solid #d4af37; border-top: 4px solid var(--top-red); border-bottom: 4px solid #b91c1c;
+      border-radius: 14px; padding: 10px 13px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #fde047;
+    }
+
+    .sum-label { font-size: 11px; color: #000000; font-weight: 700; opacity: 0.75; }
+    .sum-val { font-size: 17px; font-weight: 800; margin-top: 4px; color: #000000; }
+    .due-text { color: var(--due); }
+    .paid-text { color: var(--paid); }
+    .blue-text { color: var(--blue); }
+
+    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 14px; background: #fff; color: #000000; font-weight: 500;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    .party-item {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding: 12px 4px; border-bottom: 1px solid var(--border); cursor: pointer;
+      contain: layout style;
+    }
+    .party-item:last-child { border-bottom: none; }
+    .party-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      background: #fef2f2; color: #000000; font-weight: 800; font-size: 17px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1.5px solid var(--top-red);
+    }
+    .avatar-lg { width: 56px; height: 56px; font-size: 22px; }
+    .party-name { font-weight: 800; font-size: 15px; color: #000000; word-break: break-word; }
+    .party-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .phone-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .phone-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a;
+      border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; text-decoration: none;
+    }
+    .party-bal { font-weight: 800; font-size: 14px; text-align: right; flex-shrink: 0; }
+
+    .load-more-wrap { padding: 12px 4px; text-align: center; }
+
+    .photo-picker-box { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1.5px dashed var(--border); border-radius: 10px; background: #f8fafc; }
+    .phone-row { display: flex; gap: 8px; align-items: center; }
+    .contact-btn { white-space: nowrap; background: #f8fafc; color: #000000; border: 1.5px solid var(--border); padding: 11px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+
+    .fab { position: fixed; right: 16px; bottom: 76px; background: var(--top-red); color: #fff; border: none; border-radius: 999px; padding: 13px 18px; font-size: 14px; font-weight: 700; box-shadow: 0 4px 12px rgba(220,38,38,.32); cursor: pointer; z-index: 25; }
+
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #000000; border-top: 2px solid #dc2626; border-bottom: 5px solid #dc2626; display: flex; z-index: 20; padding-bottom: env(safe-area-inset-bottom); }
+    nav button { flex: 1; padding: 9px 2px 10px; border: none; background: #000000; font-size: 11px; color: #ef4444; cursor: pointer; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    nav button .nav-ico { font-size: 17px; color: #ef4444; }
+    nav button.active { color: #ff2e2e; border-top: 4px solid #ef4444; background: #09090b; }
+
+    .btn { padding: 11px 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-due { background: var(--due); color: #fff; }
+    .btn-paid { background: var(--paid); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: #000000; }
+    .btn-json-backup { background: #fef2f2; color: #000000; border: 1.5px solid var(--top-red); border-top: 3px solid var(--top-red); }
+    .btn-json-restore { background: #f0fdf4; color: #000000; border: 1.5px solid var(--paid); border-top: 3px solid var(--paid); }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-row > button { flex: 1; }
+    .btn-edit { background: #e0f2fe; color: #000000; border: 1px solid #bae6fd; border-radius: 6px; padding: 5px 8px; font-size: 12px; cursor: pointer; font-weight: 700; }
+    .btn-del { background: #fee2e2; color: var(--due); border: 1px solid #fecaca; border-radius: 6px; padding: 5px 8px; font-size: 12px; cursor: pointer; font-weight: 700; }
+    .action-btns { display: flex; gap: 6px; align-items: center; margin-top: 6px; justify-content: flex-end; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 50; align-items: center; justify-content: center; padding: 14px; }
+    #contact-fallback-modal.modal-bg { z-index: 70; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 440px; border-radius: 16px; padding: 16px; max-height: 90vh; overflow-y: auto; border-top: 5px solid var(--top-red); color: #000000; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; color: #000000; font-weight: 700; margin-bottom: 4px; }
+    .tx-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: #000000; contain: layout style; }
+    .badge { font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    .badge-due { background: #fee2e2; color: var(--due); }
+    .badge-paid { background: #dcfce7; color: var(--paid); }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip { background: #f1f5f9; border: 1px solid var(--border); color: #000000; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .hidden { display: none !important; }
+    .status-toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 120; display: none; text-align: center; max-width: 90vw; border-top: 3px solid var(--top-red); }
+    #pin-lock-screen { position: fixed; inset: 0; background: #ffffff; color: #000000; z-index: 110; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; border-top: 6px solid var(--top-red); }
+    #pin-lock-screen input { max-width: 220px; text-align: center; font-size: 22px; letter-spacing: 6px; margin: 16px 0 12px; border: 2px solid var(--top-red); }
+    .code-box { background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 8px; font-family: monospace; font-size: 11px; max-height: 180px; overflow: auto; white-space: pre-wrap; word-break: break-all; margin-top: 8px; }
+    @media print {
+      header, nav, .fab, .no-print, .sidebar, .drawer-overlay, .action-btns { display: none !important; }
+      body { background: #fff; padding-bottom: 0; border-top: none; }
+      .card { border: none; box-shadow: none; padding: 4px 0; border-top: none; }
+      .print-header { display: block !important; text-align: center; margin-bottom: 16px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+    }
+    .print-header { display: none; }
+  </style>
+</head>
+<body>
+
+<div id="pin-lock-screen" class="hidden">
+  <div class="logo-block-3d" style="justify-content:center; margin-bottom:10px;">
+    <span class="logo-emblem-3d">ST</span>
+    <span class="logo-wordmark-3d">ST LENDEN</span>
+  </div>
+  <h2 style="margin:0 0 6px; font-weight:800;">🔒 লক স্ক্রিন</h2>
+  <div style="font-size:14px; color:#334155;">অ্যাপটি আনলক করতে পিন দিন</div>
+  <input type="password" id="unlock-pin-input" maxlength="6" inputmode="numeric" placeholder="••••" />
+  <button class="btn btn-due" style="width:220px;" onclick="unlockApp()">আনলক করুন</button>
+</div>
+
+<div id="drawer-overlay" class="drawer-overlay" onclick="toggleSidebar(false)"></div>
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-block-3d">
+      <span class="logo-emblem-3d">ST</span>
+      <span class="logo-wordmark-3d" id="sidebar-biz-name">ST LENDEN</span>
+    </div>
+    <p>হিসাব-নিকাশ ও বাকি খাতা</p>
+  </div>
+  <div class="sidebar-menu">
+    <button class="sidebar-item" onclick="showView('home'); toggleSidebar(false);"><span class="icon">🏠</span> হোম</button>
+    <button class="sidebar-item" onclick="showView('customers'); toggleSidebar(false);"><span class="icon">👥</span> কাস্টমার ও vCard কন্টাক্ট</button>
+    <button class="sidebar-item highlight" onclick="showView('income-expense'); toggleSidebar(false);"><span class="icon">🛒</span> দৈনন্দিন আয় ও দৈনন্দিন ব্যয়</button>
+    <button class="sidebar-item" onclick="openPartyModal(); toggleSidebar(false);"><span class="icon">➕</span> নতুন কাস্টমার / সাপ্লায়ার</button>
+    <button class="sidebar-item" onclick="syncToSheets(true); toggleSidebar(false);"><span class="icon">☁️</span> Google Sheets-এ সিঙ্ক করুন</button>
+    <button class="sidebar-item" onclick="pullFromSheets(); toggleSidebar(false);"><span class="icon">🔄</span> শিট থেকে ডেটা আনুন</button>
+    <button class="sidebar-item" onclick="exportJSON(); toggleSidebar(false);"><span class="icon">💾</span> JSON ব্যাকআপ ডাউনলোড</button>
+    <button class="sidebar-item" onclick="importEmbeddedVcfContacts(false); showView('customers'); toggleSidebar(false);"><span class="icon">📇</span> সব vCard কন্টাক্ট যুক্ত করুন</button>
+    <button class="sidebar-item danger" onclick="deleteAllContacts(); toggleSidebar(false);"><span class="icon">🗑️</span> সব কন্টাক্ট ডিলিট করুন</button>
+    <button class="sidebar-item" onclick="triggerJSONRestore(); toggleSidebar(false);"><span class="icon">♻️</span> JSON রিস্টোর করুন</button>
+    <button class="sidebar-item" onclick="exportCSV(); toggleSidebar(false);"><span class="icon">📥</span> CSV ব্যাকআপ ডাউনলোড</button>
+    <button class="sidebar-item" onclick="showView('settings'); toggleSidebar(false);"><span class="icon">⚙️</span> সেটিংস ও পিন লক</button>
+  </div>
+  <div class="sidebar-footer">অফলাইন + অটো ব্যাকআপ + ক্লাউড সিঙ্ক</div>
+</aside>
+
+<input type="file" id="json-restore-input" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+<input type="file" id="vcf-import-input" accept=".vcf,text/vcard,text/x-vcard" class="hidden" onchange="handleVcfImport(event)" />
+
+<header>
+  <div class="header-left">
+    <button class="menu-btn" onclick="toggleSidebar(true)" aria-label="মেনু">☰</button>
+    <div class="brand-logo-3d" title="ST LENDEN">
+      <span class="logo-emblem-3d">ST</span>
+      <span class="logo-wordmark-3d">ST LENDEN</span>
+    </div>
+    <h1 id="header-title" style="font-size:13px; opacity:0.95;">হোম</h1>
+  </div>
+  <div class="header-right">
+    <button class="sync-btn" onclick="syncToSheets(true)">
+      <span id="sync-dot" class="sync-dot off"></span>
+      <span>সিঙ্ক</span>
+    </button>
+  </div>
+</header>
+
+<div id="toast" class="status-toast"></div>
+
+<div class="container">
+  <section id="view-home">
+    <div class="auto-backup-banner">
+      <span>🛡️ অটো ব্যাকআপ: <span id="auto-backup-status-text">চালু</span></span>
+      <span id="last-backup-time" style="color:#d4d4d8; font-size:11px;">অপেক্ষমান</span>
+    </div>
+
+    <div class="gold-box-grid">
+      <div class="gold-card" onclick="showView('customers')">
+        <div class="gold-card-title">দেনা ও কন্টাক্ট</div>
+        <div>
+          <div class="gold-row">
+            <span class="gold-label">বাকি/পাওনা</span>
+            <span class="gold-val" id="home-total-receivable">৳ ০</span>
+          </div>
+          <div class="gold-row">
+            <span class="gold-label">মোট কন্টাক্ট</span>
+            <span class="gold-val" id="home-total-contacts">০</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-card" onclick="showView('income-expense')">
+        <div class="gold-card-title">আয় ও ব্যয়</div>
+        <div>
+          <div class="gold-row">
+            <span class="gold-label">আয়</span>
+            <span class="gold-val" id="home-total-income">৳ ০</span>
+          </div>
+          <div class="gold-row">
+            <span class="gold-label">ব্যয়</span>
+            <span class="gold-val" id="home-total-expense">৳ ০</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:800; margin-bottom:10px; font-size:14px;">⚡ দ্রুত কাজ</div>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn btn-primary" onclick="showView('customers')">📇 সব কন্টাক্ট দেখুন</button>
+        <button class="btn btn-outline" onclick="openPartyModal()">+ নতুন পার্টি</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-paid" onclick="openIeModal('income')">+ আয় লিখুন</button>
+        <button class="btn btn-due" onclick="openIeModal('expense')">+ বাজার/ব্যয় লিখুন</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:800; margin-bottom:10px; font-size:14px;">🖨️ মাসিক ও বাৎসরিক প্রিন্ট রিপোর্ট</div>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn btn-json-backup" onclick="openPrintReportModal('monthly')">📅 মাসিক প্রিন্ট</button>
+        <button class="btn btn-json-restore" onclick="openPrintReportModal('yearly')">📆 বাৎসরিক প্রিন্ট</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-customers" class="hidden">
+    <div class="summary-grid">
+      <div class="card">
+        <div class="sum-label">মোট কন্টাক্ট (vCard)</div>
+        <div class="sum-val blue-text" id="total-contacts-count">০</div>
+      </div>
+      <div class="card">
+        <div class="sum-label">বাকি/পাওনা</div>
+        <div class="sum-val due-text" id="total-receivable">৳ ০</div>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="search-input" placeholder="নাম বা মোবাইল নম্বর দিয়ে খুঁজুন..." oninput="debouncedRenderParties()" />
+      <select id="filter-type" style="width:118px" onchange="resetAndRenderParties()">
+        <option value="all">সব</option>
+        <option value="customer">কাস্টমার</option>
+        <option value="supplier">সাপ্লায়ার</option>
+      </select>
+    </div>
+
+    <div class="btn-row" style="margin-top:0; margin-bottom:8px;">
+      <button class="btn btn-dark" onclick="importEmbeddedVcfContacts(false)">📇 vCard সিঙ্ক/যুক্ত করুন</button>
+      <button class="btn btn-outline" onclick="copyAllContactsText()">📋 সব নাম ও নম্বর কপি</button>
+    </div>
+    <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+      <button class="btn btn-due" onclick="deleteAllContacts()">🗑️ সব কন্টাক্ট ডিলিট করুন</button>
+    </div>
+
+    <div class="card" style="padding: 4px 12px;" id="party-list"></div>
+  </section>
+
+  <section id="view-ledger" class="hidden">
+    <div class="print-header">
+      <h2 id="print-biz-name" style="margin:0;">ST LENDEN</h2>
+      <div style="font-size:12px;">হিসাবের স্টেটমেন্ট / রসিদ</div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;" class="no-print">
+      <button class="btn btn-outline" onclick="showView('customers')">← কন্টাক্ট তালিকা</button>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-edit" onclick="editActiveParty()">✏️ এডিট</button>
+        <button class="btn-del" onclick="deleteActiveParty()">🗑️ ডিলিট</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div style="display:flex; align-items:flex-start; gap:10px; min-width:0; flex:1;">
+          <div id="ledger-avatar-container"></div>
+          <div style="min-width:0;">
+            <div id="ledger-name" style="font-size:17px; font-weight:800;"></div>
+            <div id="ledger-phones-list" class="phone-pills"></div>
+          </div>
+        </div>
+        <div id="ledger-balance" class="party-bal"></div>
+      </div>
+      <div class="btn-row no-print">
+        <button class="btn btn-due" onclick="openTxModal('due')">+ দিলাম / বাকি</button>
+        <button class="btn btn-paid" onclick="openTxModal('paid')">+ পেলাম / জমা</button>
+      </div>
+      <div class="btn-row no-print">
+        <button class="btn btn-wa" onclick="openWhatsAppModal()">💬 WhatsApp মেসেজ</button>
+        <button class="btn btn-outline" onclick="printReceipt()">🖨️ PDF / প্রিন্ট</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800; margin-bottom:8px;">লেনদেনের ইতিহাস</div>
+      <div id="tx-list"></div>
+    </div>
+  </section>
+
+  <section id="view-income-expense" class="hidden">
+    <div class="card" style="margin-bottom:10px; padding:10px 12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <label style="font-size:13px; font-weight:700;">মাস নির্বাচন করুন:</label>
+        <input type="month" id="ie-month-filter" style="width:170px; padding:6px 8px;" onchange="renderIncomeExpense()" />
+      </div>
+    </div>
+    <div class="summary-grid-3">
+      <div class="card" style="padding:10px;"><div class="sum-label">মাসিক আয়</div><div class="sum-val paid-text" style="font-size:15px;" id="ie-total-income">৳ ০</div></div>
+      <div class="card" style="padding:10px;"><div class="sum-label">মোট ব্যয়</div><div class="sum-val due-text" style="font-size:15px;" id="ie-total-expense">৳ ০</div></div>
+      <div class="card" style="padding:10px;"><div class="sum-label">অবশিষ্ট ব্যালেন্স</div><div class="sum-val blue-text" style="font-size:15px;" id="ie-balance">৳ ০</div></div>
+    </div>
+    <div class="btn-row" style="margin-bottom:10px;">
+      <button class="btn btn-paid" onclick="openIeModal('income')">+ মাসিক আয় যুক্ত করুন</button>
+      <button class="btn btn-due" onclick="openIeModal('expense')">+ বাজার / ব্যয় লিখুন</button>
+    </div>
+    <div class="card" style="margin-bottom:12px; padding:10px 12px;">
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="ie-search" placeholder="দ্রব্যের নাম দিয়ে খুঁজুন..." oninput="debouncedRenderIE()" />
+        <select id="ie-kind-filter" style="width:110px" onchange="renderIncomeExpense()">
+          <option value="all">সব</option>
+          <option value="expense">ব্যয়</option>
+          <option value="income">আয়</option>
+        </select>
+      </div>
+    </div>
+    <div class="card"><div id="ie-list"></div></div>
+  </section>
+
+  <section id="view-settings" class="hidden">
+    <div class="card" style="margin-bottom:12px;">
+      <h3 style="margin-top:0; font-weight:800;">☁️ ব্যবসা ও Google Sheets অটো ব্যাকআপ</h3>
+      <div class="field"><label>প্রতিষ্ঠানের নাম</label><input type="text" id="biz-name" /></div>
+      <div class="field">
+        <label>Google Apps Script Web App URL</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="script-url" inputmode="url" onchange="saveSettings()" />
+          <button type="button" class="btn btn-dark" onclick="pasteScriptUrl()">পেস্ট</button>
+        </div>
+        <div id="script-url-status" style="font-size:11px; color:#334155; margin-top:4px; font-weight:600;"></div>
+      </div>
+      <div class="field">
+        <label>অটো ব্যাকআপ</label>
+        <select id="auto-backup-mode"><option value="on">চালু</option><option value="off">বন্ধ</option></select>
+      </div>
+      <div class="field">
+        <label>WhatsApp প্রম্পট</label>
+        <select id="wa-auto-prompt"><option value="on">চালু</option><option value="off">বন্ধ</option></select>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveSettings()">সেভ করুন</button>
+        <button class="btn btn-outline" onclick="pullFromSheets()">শিট থেকে আনুন</button>
+      </div>
+      <button class="btn btn-outline" style="width:100%; margin-top:8px;" onclick="toggleGasCodeBox()">📋 Google Apps Script কোড দেখুন</button>
+      <div id="gas-code-container" class="hidden">
+        <pre class="code-box" id="gas-code-text"></pre>
+        <button class="btn btn-dark" style="width:100%; margin-top:6px;" onclick="copyGasCode()">📋 কোড কপি করুন</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h3 style="margin-top:0; font-weight:800;">💾 ব্যাকআপ ও রিস্টোর</h3>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn btn-json-backup" onclick="exportJSON()">💾 JSON ব্যাকআপ</button>
+        <button class="btn btn-json-restore" onclick="triggerJSONRestore()">♻️ JSON রিস্টোর</button>
+      </div>
+      <button class="btn btn-outline" style="width:100%; margin-top:8px;" onclick="exportCSV()">📥 CSV ব্যাকআপ ডাউনলোড</button>
+      <button class="btn btn-due" style="width:100%; margin-top:8px;" onclick="deleteAllContacts()">🗑️ সব কন্টাক্ট ডিলিট করুন</button>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h3 style="margin-top:0; font-weight:800;">🔒 অ্যাপ পিন লক</h3>
+      <div class="field"><input type="password" id="app-pin-input" maxlength="6" inputmode="numeric" placeholder="যেমন: 1234" /></div>
+      <button class="btn btn-due" style="width:100%;" onclick="savePin()">পিন সেট / আপডেট করুন</button>
+    </div>
+  </section>
+</div>
+
+<section id="view-print-report" class="hidden">
+  <div class="print-header" id="report-print-header">
+    <h2 id="report-biz-name" style="margin:0;">ST LENDEN</h2>
+    <div id="report-subtitle" style="font-size:13px; font-weight:700;"></div>
+  </div>
+  <div class="card" id="report-preview-card"></div>
+</section>
+
+<button class="fab hidden" id="fab-add-party" onclick="openPartyModal()">+ নতুন পার্টি</button>
+
+<nav>
+  <button id="nav-home" class="active" onclick="showView('home')"><span class="nav-ico">🏠</span><span>হোম</span></button>
+  <button id="nav-customers" onclick="showView('customers')"><span class="nav-ico">📇</span><span>কন্টাক্ট</span></button>
+  <button id="nav-ie" onclick="showView('income-expense')"><span class="nav-ico">🛒</span><span>আয় ও ব্যয়</span></button>
+  <button id="nav-settings" onclick="showView('settings')"><span class="nav-ico">⚙️</span><span>সেটিংস</span></button>
+</nav>
+
+<div class="modal-bg" id="contact-fallback-modal">
+  <div class="modal">
+    <h3>📇 কন্টাক্ট যুক্ত করুন</h3>
+    <div style="font-size:12px; color:#475569; margin-bottom:10px;">
+      সরাসরি ফোনবুক পিকার Android Bridge / Capacitor / HTTPS ব্রাউজারে কাজ করে। অন্যথায় নিচের বিকল্প ব্যবহার করুন।
+    </div>
+    <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
+      <button type="button" class="btn btn-primary" onclick="triggerVcfImport()">📄 vCard (.vcf) ফাইল</button>
+      <button type="button" class="btn btn-dark" onclick="pasteFromClipboardToParty()">📋 পেস্ট</button>
+    </div>
+    <div class="field"><textarea id="contact-raw-paste" placeholder="নাম ও নম্বর বা BEGIN:VCARD পেস্ট করুন"></textarea></div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-outline" onclick="closeModal('contact-fallback-modal')">বন্ধ</button>
+      <button type="button" class="btn btn-paid" onclick="applyPastedContactData()">✅ বসান</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="party-modal">
+  <div class="modal">
+    <h3 id="party-modal-title">নতুন কাস্টমার / সাপ্লায়ার</h3>
+    <input type="hidden" id="edit-party-id" value="" />
+    <div class="field">
+      <label>ছবি (ঐচ্ছিক)</label>
+      <div class="photo-picker-box">
+        <div id="p-photo-preview" class="avatar">📷</div>
+        <div style="flex:1;"><input type="file" id="p-photo-file" accept="image/*" style="padding:6px; font-size:12px;" onchange="handlePhotoSelect(event)" /></div>
+      </div>
+    </div>
+    <div class="field"><label>নাম *</label><input type="text" id="p-name" placeholder="যেমন: করিম স্টোর" /></div>
+    <div class="field">
+      <label>মোবাইল নম্বর (একাধিক হলে কমা দিন)</label>
+      <div class="phone-row">
+        <input type="tel" id="p-phone" placeholder="017XXXXXXXX, 018XXXXXXXX" />
+        <button type="button" class="contact-btn" onclick="pickFromContacts()">📇 কন্টাক্ট</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>ধরন</label>
+      <select id="p-type"><option value="customer">কাস্টমার</option><option value="supplier">সাপ্লায়ার</option></select>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="closeModal('party-modal')">বাতিল</button>
+      <button class="btn btn-primary" id="party-save-btn" onclick="saveParty()">সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="tx-modal">
+  <div class="modal">
+    <h3 id="tx-modal-title">লেনদেন যুক্ত করুন</h3>
+    <input type="hidden" id="edit-tx-id" value="" />
+    <div class="field"><label>ধরন</label><select id="tx-type"><option value="due">দিলাম / বাকি</option><option value="paid">পেলাম / জমা</option></select></div>
+    <div class="field"><label>টাকা *</label><input type="number" id="tx-amount" inputmode="decimal" /></div>
+    <div class="field"><label>তারিখ</label><input type="date" id="tx-date" /></div>
+    <div class="field"><label>বিবরণ</label><input type="text" id="tx-note" /></div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="closeModal('tx-modal')">বাতিল</button>
+      <button class="btn btn-primary" id="tx-save-btn" onclick="saveTransaction()">সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="wa-modal">
+  <div class="modal">
+    <h3>💬 WhatsApp মেসেজ</h3>
+    <div class="field"><label>নম্বর</label><input type="tel" id="wa-to-phone" /></div>
+    <div class="field"><label>মেসেজ</label><textarea id="wa-message-body"></textarea></div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="closeModal('wa-modal')">বাতিল</button>
+      <button class="btn btn-wa" onclick="sendWhatsAppNow()">💬 WhatsApp খুলুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="print-report-modal">
+  <div class="modal">
+    <h3 id="print-modal-title">🖨️ প্রিন্ট রিপোর্ট</h3>
+    <div class="field">
+      <select id="print-report-mode" onchange="togglePrintPeriodInputs()">
+        <option value="monthly">মাসিক রিপোর্ট</option>
+        <option value="yearly">বাৎসরিক রিপোর্ট</option>
+      </select>
+    </div>
+    <div class="field" id="print-month-field"><input type="month" id="print-month-input" /></div>
+    <div class="field hidden" id="print-year-field"><input type="number" id="print-year-input" min="2020" max="2099" /></div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="closeModal('print-report-modal')">বাতিল</button>
+      <button class="btn btn-primary" onclick="executePrintReport()">🖨️ প্রিন্ট</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="ie-modal">
+  <div class="modal">
+    <h3 id="ie-modal-title">বাজার খরচ</h3>
+    <input type="hidden" id="ie-kind" />
+    <div class="field"><label>ক্যাটাগরি</label><select id="ie-category" onchange="updateIeItemOptions()"></select></div>
+    <div class="field"><label id="ie-item-label">দ্রব্যের নাম *</label><input type="text" id="ie-item" list="ie-item-datalist" /><datalist id="ie-item-datalist"></datalist><div class="chip-wrap" id="ie-quick-chips"></div></div>
+    <div class="summary-grid" style="margin-bottom:0;">
+      <div class="field"><label>পরিমাণ</label><input type="text" id="ie-qty" /></div>
+      <div class="field"><label>টাকা *</label><input type="number" id="ie-amount" inputmode="decimal" /></div>
+    </div>
+    <div class="field"><label>তারিখ</label><input type="date" id="ie-date" /></div>
+    <div class="field"><label>নোট</label><input type="text" id="ie-note" /></div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="closeModal('ie-modal')">বাতিল</button>
+      <button class="btn btn-primary" onclick="saveIeEntry()">সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<script id="embedded-vcf-contacts" type="application/json">
+[
+  {"id":"VCF_1","name":"মোঃ সাইফুল ইসলাম","phone":"01700000000","phones":["01700000000"],"type":"customer"}
+]
+</script>
+
+<script>
+  const GOOGLE_APPS_SCRIPT_CODE = `function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const data = JSON.parse(e.postData.contents);
+  const sheet = ss.getSheetByName('Backup') || ss.insertSheet('Backup');
+  sheet.clear();
+  sheet.appendRow(['UpdatedAt', 'Payload']);
+  sheet.appendRow([new Date().toISOString(), JSON.stringify(data)]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+  const EXPENSE_CATEGORIES = {
+    'চাল, ডাল ও শস্য': ['চাউল', 'মসুর ডাল', 'আটা', 'মুড়ি'],
+    'তেল, মসলা ও লবণ': ['সয়াবিন তেল', 'সরিষার তেল', 'লবণ', 'চিনি', 'পিয়াজ'],
+    'সবজি ও ফল': ['আলু', 'টমেটো', 'কাঁচা মরিচ', 'কলা'],
+    'মাছ, মাংস ও ডিম': ['ডিম', 'রুই মাছ', 'ব্রয়লার মুরগি', 'গরুর মাংস'],
+    'বিল ও অন্যান্য': ['বিদ্যুৎ বিল', 'বাসা ভাড়া', 'ইন্টারনেট বিল', 'অন্যান্য খরচ']
+  };
+  const INCOME_CATEGORIES = {
+    'মাসিক বেতন': ['মাসিক বেতন', 'বোনাস'],
+    'ব্যবসা ও আয়': ['ব্যবসার লাভ', 'দোকানের আয়', 'কমিশন'],
+    'অন্যান্য আয়': ['অন্যান্য আয়']
+  };
+
+  let state = {
+    parties: JSON.parse(localStorage.getItem('tk_parties') || '[]'),
+    transactions: JSON.parse(localStorage.getItem('tk_transactions') || '[]'),
+    incomeExpenses: JSON.parse(localStorage.getItem('tk_income_expense') || '[]'),
+    scriptUrl: localStorage.getItem('tk_script_url') || '',
+    bizName: localStorage.getItem('tk_biz_name') || 'ST LENDEN',
+    pin: localStorage.getItem('tk_app_pin') || '',
+    waAutoPrompt: localStorage.getItem('tk_wa_auto_prompt') || 'on',
+    autoBackup: localStorage.getItem('tk_auto_backup') || 'on',
+    lastBackupTime: localStorage.getItem('tk_last_backup_time') || '',
+    activePartyId: null,
+    tempPhotoBase64: '',
+    partiesLimit: 50
+  };
+
+  let _balanceMap = new Map();
+  let _balanceDirty = true;
+  let _searchTimer = null;
+  let _ieSearchTimer = null;
+  let _syncTimer = null;
+  let _nativeContactResolver = null;
+
+  function invalidateBalances() {
+    _balanceDirty = true;
+  }
+
+  function getBalanceMap() {
+    if (!_balanceDirty) return _balanceMap;
+    const map = new Map();
+    const txs = state.transactions;
+    for (let i = 0; i < txs.length; i++) {
+      const tx = txs[i];
+      const pid = String(tx.partyId);
+      const amt = Number(tx.amount) || 0;
+      const delta = tx.type === 'due' ? amt : -amt;
+      map.set(pid, (map.get(pid) || 0) + delta);
+    }
+    _balanceMap = map;
+    _balanceDirty = false;
+    return map;
+  }
+
+  function calcPartyBalance(partyId) {
+    return getBalanceMap().get(String(partyId)) || 0;
+  }
+
+  const EMBEDDED_VCF_CONTACTS = (() => {
+    try {
+      const el = document.getElementById('embedded-vcf-contacts');
+      return el ? JSON.parse(el.textContent || '[]') : [];
+    } catch (e) { return []; }
+  })();
+
+  function getAllPhones(p) {
+    const list = [];
+    if (Array.isArray(p.phones)) list.push(...p.phones);
+    if (p.phone) list.push(p.phone);
+    return [...new Set(list.map(x => String(x || '').trim()).filter(Boolean))];
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function normalizeContactPhone(raw) {
+    return String(raw || '').replace(/[^\d+]/g, '').trim();
+  }
+
+  function applyPickedContactsToForm(contacts) {
+    const names = [];
+    const phones = [];
+    const seenPhones = new Set();
+
+    (contacts || []).forEach((c) => {
+      const rawName = Array.isArray(c.name) ? c.name[0] : c.name;
+      if (rawName && String(rawName).trim()) names.push(String(rawName).trim());
+
+      const telList = Array.isArray(c.tel) ? c.tel : (c.phone ? [c.phone] : []);
+      telList.forEach((t) => {
+        const clean = normalizeContactPhone(t);
+        if (clean && !seenPhones.has(clean)) {
+          seenPhones.add(clean);
+          phones.push(clean);
+        }
+      });
+    });
+
+    const nameInput = document.getElementById('p-name');
+    const phoneInput = document.getElementById('p-phone');
+
+    if (names.length && !nameInput.value.trim()) {
+      nameInput.value = names[0];
+    }
+    if (phones.length) {
+      const existing = phoneInput.value
+        .split(',')
+        .map((s) => normalizeContactPhone(s))
+        .filter(Boolean);
+      phoneInput.value = [...new Set([...existing, ...phones])].join(', ');
+    }
+
+    return contacts.length;
+  }
+
+  // Android/WebView থেকে সরাসরি কল করার জন্য গ্লোবাল হুক
+  window.onNativeContactPicked = function (payload) {
+    try {
+      const parsed = typeof payload === 'string' ? JSON.parse(payload) : payload;
+      const list = Array.isArray(parsed) ? parsed : (parsed ? [parsed] : []);
+      if (_nativeContactResolver) {
+        _nativeContactResolver(list);
+        _nativeContactResolver = null;
+      } else if (list.length) {
+        const count = applyPickedContactsToForm(list);
+        showToast(`${count}টি কন্টাক্ট বসানো হয়েছে!`);
+      }
+    } catch (e) {
+      if (_nativeContactResolver) {
+        _nativeContactResolver([]);
+        _nativeContactResolver = null;
+      }
+    }
+  };
+
+  function importEmbeddedVcfContacts(overwrite = false) {
+    if (!Array.isArray(EMBEDDED_VCF_CONTACTS) || EMBEDDED_VCF_CONTACTS.length === 0) {
+      return showToast('এম্বেডেড vCard কন্টাক্ট পাওয়া যায়নি।');
+    }
+    if (overwrite) {
+      state.parties = EMBEDDED_VCF_CONTACTS.map((c, i) => ({
+        id: c.id || ('VCF_' + (i + 1)),
+        name: c.name,
+        phone: c.phone || (c.phones && c.phones[0]) || '',
+        phones: getAllPhones(c),
+        type: c.type || 'customer',
+        photo: c.photo || '',
+        createdAt: c.createdAt || new Date().toISOString()
+      }));
+      persist(); renderHomeDashboard(); resetAndRenderParties();
+      showToast(EMBEDDED_VCF_CONTACTS.length + 'টি vCard কন্টাক্ট লোড হয়েছে!');
+      return;
+    }
+    const existingIds = new Set(state.parties.map(p => String(p.id)));
+    let added = 0;
+    EMBEDDED_VCF_CONTACTS.forEach((c, i) => {
+      const id = c.id || ('VCF_' + (i + 1));
+      if (!existingIds.has(id)) {
+        existingIds.add(id);
+        state.parties.push({
+          id,
+          name: c.name,
+          phone: c.phone || (c.phones && c.phones[0]) || '',
+          phones: getAllPhones(c),
+          type: c.type || 'customer',
+          photo: c.photo || '',
+          createdAt: c.createdAt || new Date().toISOString()
+        });
+        added++;
+      }
+    });
+    persist(); renderHomeDashboard(); resetAndRenderParties();
+    showToast(added > 0 ? added + 'টি নতুন vCard কন্টাক্ট যুক্ত হয়েছে!' : 'সব vCard কন্টাক্ট ইতিমধ্যে যুক্ত আছে।');
+  }
+
+  function deleteAllContacts() {
+    if (!state.parties.length) {
+      return showToast('ডিলিট করার মতো কোনো কন্টাক্ট নেই।');
+    }
+    const ok = confirm(`আপনি কি নিশ্চিত যে সব (${state.parties.length}টি) কন্টাক্ট এবং তাদের সাথে থাকা লেনদেন স্থায়ীভাবে মুছে ফেলতে চান?`);
+    if (!ok) return;
+    state.parties = [];
+    state.transactions = [];
+    state.activePartyId = null;
+    state.partiesLimit = 50;
+    invalidateBalances();
+    persist();
+    renderHomeDashboard();
+    renderParties();
+    showView('customers');
+    showToast('সব কন্টাক্ট সফলভাবে ডিলিট হয়েছে!');
+  }
+
+  function debouncedRenderParties() {
+    clearTimeout(_searchTimer);
+    _searchTimer = setTimeout(() => {
+      state.partiesLimit = 50;
+      renderParties();
+    }, 180);
+  }
+
+  function resetAndRenderParties() {
+    state.partiesLimit = 50;
+    renderParties();
+  }
+
+  function loadMoreParties() {
+    state.partiesLimit += 50;
+    renderParties();
+  }
+
+  function renderParties() {
+    const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+    const filter = document.getElementById('filter-type').value;
+    const balMap = getBalanceMap();
+
+    let totalRec = 0;
+    const parties = state.parties;
+    const filtered = [];
+    for (let i = 0; i < parties.length; i++) {
+      const p = parties[i];
+      const bal = balMap.get(String(p.id)) || 0;
+      if (bal > 0) totalRec += bal;
+
+      if (filter !== 'all' && p.type !== filter) continue;
+      if (q) {
+        const nameMatch = (p.name || '').toLowerCase().includes(q);
+        const phonesStr = getAllPhones(p).join(' ').toLowerCase();
+        if (!nameMatch && !phonesStr.includes(q)) continue;
+      }
+      filtered.push({ p, bal });
+    }
+
+    document.getElementById('total-receivable').textContent = formatTk(totalRec);
+    document.getElementById('total-contacts-count').textContent = parties.length.toLocaleString('bn-BD');
+
+    const listEl = document.getElementById('party-list');
+    if (!filtered.length) {
+      listEl.innerHTML = `<div style="text-align:center; color:var(--muted); padding:24px 0;">কোনো কন্টাক্ট পাওয়া যায়নি।</div>`;
+      return;
+    }
+
+    const visible = filtered.slice(0, state.partiesLimit);
+    let html = '';
+    for (let i = 0; i < visible.length; i++) {
+      const { p, bal } = visible[i];
+      const cls = bal > 0 ? 'due-text' : bal < 0 ? 'paid-text' : '';
+      const phones = getAllPhones(p);
+      const pillsHtml = phones.length
+        ? phones.map(ph => `<a class="phone-pill" href="tel:${escapeHtml(ph)}" onclick="event.stopPropagation()">📞 ${escapeHtml(ph)}</a>`).join('')
+        : `<span class="party-sub">নম্বর নেই</span>`;
+      html += `
+        <div class="party-item" onclick="openLedger('${escapeHtml(p.id)}')">
+          <div class="party-left">
+            ${renderAvatarHtml(p, false)}
+            <div style="min-width:0; flex:1;">
+              <div class="party-name">${escapeHtml(p.name)}</div>
+              <div class="phone-pills">${pillsHtml}</div>
+            </div>
+          </div>
+          <div class="party-bal ${cls}">
+            <div>${formatTk(Math.abs(bal))}</div>
+            <div style="font-size:11px;">${bal > 0 ? 'পাবো' : bal < 0 ? 'দেবো' : 'সমান'}</div>
+            <div class="action-btns no-print" onclick="event.stopPropagation()">
+              <button class="btn-edit" onclick="openEditPartyModal('${escapeHtml(p.id)}')">✏️</button>
+              <button class="btn-del" onclick="deleteParty('${escapeHtml(p.id)}')">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (filtered.length > state.partiesLimit) {
+      const remaining = filtered.length - state.partiesLimit;
+      html += `<div class="load-more-wrap"><button class="btn btn-outline" onclick="loadMoreParties()">আরও দেখুন (${remaining.toLocaleString('bn-BD')}টি বাকি)</button></div>`;
+    }
+    listEl.innerHTML = html;
+  }
+
+  function openLedger(partyId) {
+    state.activePartyId = partyId;
+    const p = state.parties.find(x => String(x.id) === String(partyId));
+    if (!p) return;
+    document.getElementById('ledger-avatar-container').innerHTML = renderAvatarHtml(p, true);
+    document.getElementById('ledger-name').textContent = p.name;
+    const phones = getAllPhones(p);
+    document.getElementById('ledger-phones-list').innerHTML = phones.length
+      ? phones.map(ph => `<a class="phone-pill" href="tel:${escapeHtml(ph)}">📞 ${escapeHtml(ph)}</a>`).join('')
+      : `<span class="party-sub">নম্বর নেই</span>`;
+    document.getElementById('print-biz-name').textContent = state.bizName;
+    renderLedgerTx();
+    showView('ledger');
+  }
+
+  function copyAllContactsText() {
+    const lines = state.parties.map((p, i) => `${i + 1}. ${p.name} — ${getAllPhones(p).join(', ') || 'নম্বর নেই'}`);
+    navigator.clipboard?.writeText(lines.join('\n')).then(
+      () => showToast(`${lines.length}টি নাম ও নম্বর কপি হয়েছে!`),
+      () => showToast('কপি করা যায়নি')
+    );
+  }
+
+  function formatTk(num) { return '৳ ' + Number(num || 0).toLocaleString('bn-BD'); }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2800);
+  }
+  function renderAvatarHtml(party, isLarge) {
+    const cls = isLarge ? 'avatar avatar-lg' : 'avatar';
+    if (party.photo) return `<img src="${party.photo}" class="${cls}" loading="lazy" alt="${escapeHtml(party.name)}" />`;
+    return `<div class="${cls}">${escapeHtml((party.name || '?').trim().charAt(0).toUpperCase())}</div>`;
+  }
+  function toggleSidebar(open) {
+    document.getElementById('sidebar').classList.toggle('open', open);
+    document.getElementById('drawer-overlay').classList.toggle('open', open);
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function persist() {
+    localStorage.setItem('tk_parties', JSON.stringify(state.parties));
+    localStorage.setItem('tk_transactions', JSON.stringify(state.transactions));
+    localStorage.setItem('tk_income_expense', JSON.stringify(state.incomeExpenses));
+    state.lastBackupTime = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+    localStorage.setItem('tk_last_backup_time', state.lastBackupTime);
+    updateBackupStatusUI(false);
+    if (state.autoBackup === 'on' && state.scriptUrl) {
+      clearTimeout(_syncTimer);
+      _syncTimer = setTimeout(() => syncToSheets(false), 1200);
+    }
+  }
+  function updateBackupStatusUI(syncing = false) {
+    const dot = document.getElementById('sync-dot');
+    const st = document.getElementById('auto-backup-status-text');
+    const lt = document.getElementById('last-backup-time');
+    if (st) st.textContent = state.autoBackup === 'on' ? 'চালু' : 'বন্ধ';
+    if (lt) lt.textContent = state.lastBackupTime ? 'সর্বশেষ: ' + state.lastBackupTime : 'লোকাল সংরক্ষিত';
+    if (dot) {
+      dot.className = 'sync-dot';
+      if (syncing) dot.classList.add('syncing');
+      else if (state.autoBackup !== 'on' || !state.scriptUrl) dot.classList.add('off');
+    }
+  }
+  function renderHomeDashboard() {
+    const balMap = getBalanceMap();
+    let totalRec = 0;
+    for (let i = 0; i < state.parties.length; i++) {
+      const bal = balMap.get(String(state.parties[i].id)) || 0;
+      if (bal > 0) totalRec += bal;
+    }
+    const curMonth = new Date().toISOString().slice(0, 7);
+    let inc = 0, exp = 0;
+    for (let i = 0; i < state.incomeExpenses.length; i++) {
+      const x = state.incomeExpenses[i];
+      if ((x.month || (x.date || '').slice(0, 7)) === curMonth) {
+        if (x.kind === 'income') inc += Number(x.amount); else exp += Number(x.amount);
+      }
+    }
+    document.getElementById('home-total-receivable').textContent = formatTk(totalRec);
+    document.getElementById('home-total-contacts').textContent = state.parties.length.toLocaleString('bn-BD');
+    document.getElementById('home-total-income').textContent = formatTk(inc);
+    document.getElementById('home-total-expense').textContent = formatTk(exp);
+    document.getElementById('sidebar-biz-name').textContent = state.bizName;
+    updateBackupStatusUI(false);
+  }
+  function showView(view) {
+    const labels = { home: 'হোম', customers: 'কন্টাক্ট', ledger: 'খাতা', 'income-expense': 'আয় ও ব্যয়', settings: 'সেটিংস' };
+    document.getElementById('header-title').textContent = labels[view] || 'ST LENDEN';
+    ['home', 'customers', 'ledger', 'income-expense', 'settings'].forEach(v => {
+      document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+    });
+    document.getElementById('fab-add-party').classList.toggle('hidden', view !== 'customers');
+    document.getElementById('nav-home').classList.toggle('active', view === 'home');
+    document.getElementById('nav-customers').classList.toggle('active', view === 'customers' || view === 'ledger');
+    document.getElementById('nav-ie').classList.toggle('active', view === 'income-expense');
+    document.getElementById('nav-settings').classList.toggle('active', view === 'settings');
+    if (view === 'home') renderHomeDashboard();
+    if (view === 'customers') renderParties();
+    if (view === 'income-expense') {
+      const m = document.getElementById('ie-month-filter');
+      if (!m.value) m.value = new Date().toISOString().slice(0, 7);
+      renderIncomeExpense();
+    }
+    if (view === 'settings') loadSettingsUI();
+  }
+  function loadSettingsUI() {
+    document.getElementById('biz-name').value = state.bizName;
+    document.getElementById('script-url').value = state.scriptUrl;
+    document.getElementById('auto-backup-mode').value = state.autoBackup;
+    document.getElementById('wa-auto-prompt').value = state.waAutoPrompt;
+    document.getElementById('gas-code-text').textContent = GOOGLE_APPS_SCRIPT_CODE;
+  }
+  function saveSettings() {
+    state.bizName = document.getElementById('biz-name').value.trim() || 'ST LENDEN';
+    state.scriptUrl = document.getElementById('script-url').value.trim();
+    state.autoBackup = document.getElementById('auto-backup-mode').value;
+    state.waAutoPrompt = document.getElementById('wa-auto-prompt').value;
+    localStorage.setItem('tk_biz_name', state.bizName);
+    localStorage.setItem('tk_script_url', state.scriptUrl);
+    localStorage.setItem('tk_auto_backup', state.autoBackup);
+    localStorage.setItem('tk_wa_auto_prompt', state.waAutoPrompt);
+    renderHomeDashboard();
+    showToast('সেটিংস সেভ হয়েছে!');
+  }
+  async function pasteScriptUrl() {
+    try {
+      const txt = await navigator.clipboard.readText();
+      if (txt) { document.getElementById('script-url').value = txt.trim(); saveSettings(); }
+    } catch (e) { showToast('পেস্ট করা যায়নি'); }
+  }
+  function toggleGasCodeBox() { document.getElementById('gas-code-container').classList.toggle('hidden'); }
+  function copyGasCode() { navigator.clipboard?.writeText(GOOGLE_APPS_SCRIPT_CODE).then(() => showToast('কোড কপি হয়েছে!')); }
+
+  function openPartyModal() {
+    document.getElementById('edit-party-id').value = '';
+    document.getElementById('p-name').value = '';
+    document.getElementById('p-phone').value = '';
+    state.tempPhotoBase64 = '';
+    document.getElementById('p-photo-preview').innerHTML = '📷';
+    document.getElementById('party-modal').classList.add('open');
+  }
+  function openEditPartyModal(id) {
+    const p = state.parties.find(x => String(x.id) === String(id));
+    if (!p) return;
+    document.getElementById('edit-party-id').value = p.id;
+    document.getElementById('p-name').value = p.name || '';
+    document.getElementById('p-phone').value = getAllPhones(p).join(', ');
+    document.getElementById('p-type').value = p.type || 'customer';
+    state.tempPhotoBase64 = p.photo || '';
+    document.getElementById('p-photo-preview').innerHTML = p.photo ? `<img src="${p.photo}" class="avatar" />` : '📷';
+    document.getElementById('party-modal').classList.add('open');
+  }
+  function editActiveParty() { if (state.activePartyId) openEditPartyModal(state.activePartyId); }
+  function handlePhotoSelect(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.tempPhotoBase64 = reader.result;
+      document.getElementById('p-photo-preview').innerHTML = `<img src="${reader.result}" class="avatar" />`;
+    };
+    reader.readAsDataURL(file);
+  }
+  function saveParty() {
+    const name = document.getElementById('p-name').value.trim();
+    if (!name) return showToast('নাম লিখুন');
+    const phones = document.getElementById('p-phone').value.split(',').map(s => s.trim()).filter(Boolean);
+    const editId = document.getElementById('edit-party-id').value;
+    if (editId) {
+      const idx = state.parties.findIndex(x => String(x.id) === String(editId));
+      if (idx !== -1) {
+        state.parties[idx] = { ...state.parties[idx], name, phones, phone: phones[0] || '', type: document.getElementById('p-type').value, photo: state.tempPhotoBase64 || state.parties[idx].photo || '' };
+        persist(); closeModal('party-modal'); renderParties();
+        if (String(state.activePartyId) === String(editId)) openLedger(editId);
+        return showToast('আপডেট হয়েছে!');
+      }
+    }
+    state.parties.unshift({ id: 'P' + Date.now(), name, phone: phones[0] || '', phones, type: document.getElementById('p-type').value, photo: state.tempPhotoBase64 || '', createdAt: new Date().toISOString() });
+    persist(); closeModal('party-modal'); renderParties(); renderHomeDashboard();
+    showToast('যুক্ত হয়েছে!');
+  }
+  function deleteParty(id) {
+    if (!confirm('মুছে ফেলতে চান?')) return;
+    state.parties = state.parties.filter(x => String(x.id) !== String(id));
+    state.transactions = state.transactions.filter(tx => String(tx.partyId) !== String(id));
+    invalidateBalances();
+    persist(); renderParties(); renderHomeDashboard();
+    if (String(state.activePartyId) === String(id)) showView('customers');
+  }
+  function deleteActiveParty() { if (state.activePartyId) deleteParty(state.activePartyId); }
+
+  async function pickFromContacts() {
+    // ১. কাস্টম Android WebView Bridge (async বা sync উভয় সাপোর্ট)
+    if (window.AndroidContacts && typeof window.AndroidContacts.pickContact === 'function') {
+      try {
+        const maybeResult = window.AndroidContacts.pickContact();
+        if (typeof maybeResult === 'string' && maybeResult.trim()) {
+          const list = JSON.parse(maybeResult);
+          if (Array.isArray(list) && list.length) {
+            const count = applyPickedContactsToForm(list);
+            showToast(`${count}টি কন্টাক্ট বসানো হয়েছে!`);
+            return;
+          }
+        }
+        const waited = await new Promise((resolve) => {
+          _nativeContactResolver = resolve;
+          setTimeout(() => {
+            if (_nativeContactResolver === resolve) {
+              _nativeContactResolver = null;
+              resolve([]);
+            }
+          }, 60000);
+        });
+        if (waited.length) {
+          const count = applyPickedContactsToForm(waited);
+          showToast(`${count}টি কন্টাক্ট বসানো হয়েছে!`);
+          return;
+        }
+      } catch (e) {}
+    }
+
+    // ২. Capacitor / Cordova থাকলে
+    const capContacts = window.Capacitor?.Plugins?.Contacts;
+    if (capContacts && typeof capContacts.pickContact === 'function') {
+      try {
+        const res = await capContacts.pickContact();
+        const c = res?.contact || res;
+        if (c) {
+          const count = applyPickedContactsToForm([{
+            name: c.name?.display || c.displayName || c.name || '',
+            tel: (c.phones || []).map((p) => p.number || p)
+          }]);
+          if (count) {
+            showToast(`${count}টি কন্টাক্ট বসানো হয়েছে!`);
+            return;
+          }
+        }
+      } catch (e) {}
+    }
+
+    // ৩. সাপোর্টেড ব্রাউজার/HTTPS-এ Contact Picker API
+    const canUsePicker =
+      'contacts' in navigator &&
+      'ContactsManager' in window &&
+      typeof navigator.contacts.select === 'function';
+
+    if (canUsePicker) {
+      try {
+        const available =
+          typeof navigator.contacts.getProperties === 'function'
+            ? await navigator.contacts.getProperties()
+            : ['name', 'tel'];
+        const props = ['name', 'tel'].filter((p) => available.includes(p));
+        if (!props.length) props.push('tel');
+
+        const selected = await navigator.contacts.select(props, { multiple: true });
+        if (selected && selected.length) {
+          const count = applyPickedContactsToForm(selected);
+          showToast(`${count}টি কন্টাক্ট বসানো হয়েছে!`);
+          return;
+        }
+      } catch (err) {}
+    }
+
+    // ৪. Fallback: বিদ্যমান vCard ও পেস্ট মোডাল
+    document.getElementById('contact-fallback-modal').classList.add('open');
+  }
+
+  function triggerVcfImport() { document.getElementById('vcf-import-input').click(); }
+  function handleVcfImport(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = String(reader.result || '');
+      const cards = text.split(/BEGIN:VCARD/i).slice(1);
+      let added = 0;
+      cards.forEach((card, i) => {
+        const fnMatch = card.match(/FN[^:]*:([^\r\n]+)/i);
+        const telMatches = [...card.matchAll(/TEL[^:]*:([^\r\n]+)/gi)].map(m => m[1].trim()).filter(Boolean);
+        const name = (fnMatch?.[1] || '').trim();
+        if (name || telMatches.length) {
+          state.parties.push({ id: 'VCF_IMP_' + Date.now() + '_' + i, name: name || telMatches[0], phone: telMatches[0] || '', phones: telMatches, type: 'customer', photo: '', createdAt: new Date().toISOString() });
+          added++;
+        }
+      });
+      e.target.value = '';
+      persist(); resetAndRenderParties(); renderHomeDashboard(); closeModal('contact-fallback-modal');
+      showToast(added + 'টি vCard কন্টাক্ট যুক্ত হয়েছে!');
+    };
+    reader.readAsText(file);
+  }
+  async function pasteFromClipboardToParty() {
+    try { document.getElementById('contact-raw-paste').value = await navigator.clipboard.readText(); } catch (e) {}
+  }
+  function applyPastedContactData() {
+    const raw = document.getElementById('contact-raw-paste').value.trim();
+    if (!raw) return;
+    const phoneMatch = raw.match(/(\+?\d[\d\s\-]{7,})/);
+    if (phoneMatch) document.getElementById('p-phone').value = phoneMatch[1].trim();
+    const name = raw.replace(phoneMatch?.[0] || '', '').trim();
+    if (name && !document.getElementById('p-name').value) document.getElementById('p-name').value = name;
+    closeModal('contact-fallback-modal');
+  }
+
+  function renderLedgerTx() {
+    const bal = calcPartyBalance(state.activePartyId);
+    const elBal = document.getElementById('ledger-balance');
+    elBal.className = 'party-bal ' + (bal > 0 ? 'due-text' : bal < 0 ? 'paid-text' : '');
+    elBal.innerHTML = `${formatTk(Math.abs(bal))}<div style="font-size:11px">${bal > 0 ? 'পাবো' : bal < 0 ? 'দেবো' : 'সমান'}</div>`;
+    const txs = state.transactions.filter(tx => String(tx.partyId) === String(state.activePartyId));
+    document.getElementById('tx-list').innerHTML = txs.length
+      ? txs.map(tx => `<div class="tx-item"><div><span class="badge ${tx.type === 'due' ? 'badge-due' : 'badge-paid'}">${tx.type === 'due' ? 'বাকি' : 'জমা'}</span> ${escapeHtml(tx.date)}<div>${escapeHtml(tx.note || '-')}</div></div><div style="font-weight:800;">${formatTk(tx.amount)}</div></div>`).join('')
+      : `<div style="text-align:center; color:var(--muted); padding:16px 0;">কোনো লেনদেন নেই।</div>`;
+  }
+  function openTxModal(type) {
+    document.getElementById('tx-type').value = type;
+    document.getElementById('tx-amount').value = '';
+    document.getElementById('tx-note').value = '';
+    document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('tx-modal').classList.add('open');
+  }
+  function saveTransaction() {
+    const amount = Number(document.getElementById('tx-amount').value);
+    if (!amount) return showToast('টাকার পরিমাণ লিখুন');
+    state.transactions.unshift({ id: 'T' + Date.now(), partyId: state.activePartyId, date: document.getElementById('tx-date').value, type: document.getElementById('tx-type').value, amount, note: document.getElementById('tx-note').value.trim() });
+    invalidateBalances();
+    persist(); closeModal('tx-modal'); renderLedgerTx(); renderHomeDashboard();
+  }
+  function openWhatsAppModal() {
+    const p = state.parties.find(x => String(x.id) === String(state.activePartyId));
+    if (!p) return;
+    document.getElementById('wa-to-phone').value = getAllPhones(p)[0] || '';
+    document.getElementById('wa-message-body').value = `আসসালামু আলাইকুম ${p.name}, ${state.bizName} থেকে হিসাবের তথ্য।`;
+    document.getElementById('wa-modal').classList.add('open');
+  }
+  function sendWhatsAppNow() {
+    let phone = (document.getElementById('wa-to-phone').value || '').replace(/\D/g, '');
+    if (phone.startsWith('01')) phone = '88' + phone;
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(document.getElementById('wa-message-body').value)}`, '_blank');
+  }
+  function printReceipt() { window.print(); }
+
+  function openIeModal(kind) {
+    document.getElementById('ie-kind').value = kind;
+    document.getElementById('ie-modal-title').textContent = kind === 'income' ? 'মাসিক আয় যুক্ত করুন' : 'বাজার / ব্যয় লিখুন';
+    const cats = kind === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+    const sel = document.getElementById('ie-category');
+    sel.innerHTML = Object.keys(cats).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    document.getElementById('ie-item').value = '';
+    document.getElementById('ie-qty').value = '';
+    document.getElementById('ie-amount').value = '';
+    document.getElementById('ie-note').value = '';
+    document.getElementById('ie-date').value = new Date().toISOString().split('T')[0];
+    updateIeItemOptions();
+    document.getElementById('ie-modal').classList.add('open');
+  }
+  function updateIeItemOptions() {
+    const kind = document.getElementById('ie-kind').value;
+    const cat = document.getElementById('ie-category').value;
+    const items = (kind === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES)[cat] || [];
+    document.getElementById('ie-item-datalist').innerHTML = items.map(i => `<option value="${escapeHtml(i)}">`).join('');
+    document.getElementById('ie-quick-chips').innerHTML = items.map(i => `<span class="chip" onclick="document.getElementById('ie-item').value='${escapeHtml(i)}'">${escapeHtml(i)}</span>`).join('');
+  }
+  function saveIeEntry() {
+    const item = document.getElementById('ie-item').value.trim();
+    const amount = Number(document.getElementById('ie-amount').value);
+    const date = document.getElementById('ie-date').value || new Date().toISOString().split('T')[0];
+    if (!item || !amount) return showToast('নাম ও টাকা লিখুন');
+    state.incomeExpenses.unshift({ id: 'IE' + Date.now(), kind: document.getElementById('ie-kind').value, category: document.getElementById('ie-category').value, item, qty: document.getElementById('ie-qty').value.trim(), amount, date, month: date.slice(0, 7), note: document.getElementById('ie-note').value.trim() });
+    persist(); closeModal('ie-modal'); renderIncomeExpense(); renderHomeDashboard();
+  }
+  function debouncedRenderIE() {
+    clearTimeout(_ieSearchTimer);
+    _ieSearchTimer = setTimeout(renderIncomeExpense, 180);
+  }
+  function renderIncomeExpense() {
+    const month = document.getElementById('ie-month-filter').value || new Date().toISOString().slice(0, 7);
+    const q = (document.getElementById('ie-search').value || '').trim().toLowerCase();
+    const kindFilter = document.getElementById('ie-kind-filter').value;
+    const rows = state.incomeExpenses.filter(x => (x.month || (x.date || '').slice(0, 7)) === month && (kindFilter === 'all' || x.kind === kindFilter) && (!q || (x.item || '').toLowerCase().includes(q)));
+    const inc = rows.filter(x => x.kind === 'income').reduce((s, x) => s + Number(x.amount), 0);
+    const exp = rows.filter(x => x.kind === 'expense').reduce((s, x) => s + Number(x.amount), 0);
+    document.getElementById('ie-total-income').textContent = formatTk(inc);
+    document.getElementById('ie-total-expense').textContent = formatTk(exp);
+    document.getElementById('ie-balance').textContent = formatTk(inc - exp);
+    document.getElementById('ie-list').innerHTML = rows.length
+      ? rows.map(x => `<div class="tx-item"><div><span class="badge ${x.kind === 'income' ? 'badge-paid' : 'badge-due'}">${x.kind === 'income' ? 'আয়' : 'ব্যয়'}</span> <b>${escapeHtml(x.item)}</b> <small>${escapeHtml(x.date)}</small><div>${escapeHtml(x.category || '')} ${x.qty ? '• ' + escapeHtml(x.qty) : ''}</div></div><div style="font-weight:800;">${formatTk(x.amount)}</div></div>`).join('')
+      : `<div style="text-align:center; color:var(--muted); padding:16px 0;">এই মাসে কোনো এন্ট্রি নেই।</div>`;
+  }
+
+  function openPrintReportModal(mode) {
+    document.getElementById('print-report-mode').value = mode;
+    document.getElementById('print-month-input').value = new Date().toISOString().slice(0, 7);
+    document.getElementById('print-year-input').value = new Date().getFullYear();
+    togglePrintPeriodInputs();
+    document.getElementById('print-report-modal').classList.add('open');
+  }
+  function togglePrintPeriodInputs() {
+    const mode = document.getElementById('print-report-mode').value;
+    document.getElementById('print-month-field').classList.toggle('hidden', mode !== 'monthly');
+    document.getElementById('print-year-field').classList.toggle('hidden', mode !== 'yearly');
+  }
+  function executePrintReport() { closeModal('print-report-modal'); window.print(); }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify({ parties: state.parties, transactions: state.transactions, incomeExpenses: state.incomeExpenses }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'st-lenden-backup.json'; a.click();
+  }
+  function triggerJSONRestore() { document.getElementById('json-restore-input').click(); }
+  function importJSON(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const d = JSON.parse(reader.result);
+        if (Array.isArray(d.parties)) state.parties = d.parties;
+        if (Array.isArray(d.transactions)) state.transactions = d.transactions;
+        if (Array.isArray(d.incomeExpenses)) state.incomeExpenses = d.incomeExpenses;
+        invalidateBalances();
+        persist(); renderHomeDashboard(); resetAndRenderParties(); showToast('রিস্টোর সফল!');
+      } catch (err) { showToast('ভুল JSON ফাইল'); }
+    };
+    reader.readAsText(file);
+  }
+  function exportCSV() {
+    const balMap = getBalanceMap();
+    const rows = [['Name', 'Phones', 'Balance']].concat(state.parties.map(p => [p.name, getAllPhones(p).join(' | '), balMap.get(String(p.id)) || 0]));
+    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'st-lenden-contacts.csv'; a.click();
+  }
+
+  async function syncToSheets(showMsg = false) {
+    if (!state.scriptUrl) { if (showMsg) showToast('সেটিংসে Web App URL দিন'); return; }
+    updateBackupStatusUI(true);
+    try {
+      await fetch(state.scriptUrl, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ parties: state.parties, transactions: state.transactions, incomeExpenses: state.incomeExpenses }) });
+      if (showMsg) showToast('সিঙ্ক সম্পন্ন হয়েছে!');
+    } catch (e) { if (showMsg) showToast('সিঙ্ক ব্যর্থ'); }
+    updateBackupStatusUI(false);
+  }
+  async function pullFromSheets() {
+    if (!state.scriptUrl) return showToast('সেটিংসে Web App URL দিন');
+    try {
+      const res = await fetch(state.scriptUrl);
+      const data = await res.json();
+      if (Array.isArray(data.parties)) state.parties = data.parties;
+      if (Array.isArray(data.transactions)) state.transactions = data.transactions;
+      if (Array.isArray(data.incomeExpenses)) state.incomeExpenses = data.incomeExpenses;
+      invalidateBalances();
+      persist(); renderHomeDashboard(); resetAndRenderParties(); showToast('শিট থেকে ডেটা এসেছে!');
+    } catch (e) { showToast('ডেটা আনা যায়নি'); }
+  }
+
+  function savePin() {
+    const pin = document.getElementById('app-pin-input').value.trim();
+    state.pin = pin;
+    localStorage.setItem('tk_app_pin', pin);
+    showToast(pin ? 'পিন সেট হয়েছে!' : 'পিন মুছে ফেলা হয়েছে!');
+  }
+  function unlockApp() {
+    if (document.getElementById('unlock-pin-input').value.trim() === state.pin) {
+      document.getElementById('pin-lock-screen').classList.add('hidden');
+    } else showToast('ভুল পিন!');
+  }
+
+  if (state.pin) document.getElementById('pin-lock-screen').classList.remove('hidden');
+  if ((!state.parties || state.parties.length === 0) && EMBEDDED_VCF_CONTACTS.length > 0) {
+    importEmbeddedVcfContacts(true);
+  }
+  renderHomeDashboard();
+</script>
+</body>
+</html>
